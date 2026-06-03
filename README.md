@@ -2,6 +2,16 @@
 
 A full-stack Inventory & Order Management System built with **FastAPI**, **React**, and **PostgreSQL**, fully containerized with Docker.
 
+## Live Deployment
+
+| | Link |
+|---|---|
+| 🌐 **Frontend** | https://inventory-system-chi-sage.vercel.app |
+| ⚙️ **Backend API** | https://inventory-system-p1zk.onrender.com |
+| 📖 **API Docs (Swagger)** | https://inventory-system-p1zk.onrender.com/docs |
+| 🐳 **Docker Hub Image** | https://hub.docker.com/r/utkarshr2112/inventory-backend/tags |
+| 💻 **GitHub Repository** | https://github.com/utkarsh21123/inventory-system |
+
 ---
 
 ## Tech Stack
@@ -31,7 +41,7 @@ A full-stack Inventory & Order Management System built with **FastAPI**, **React
 ### 1. Clone the repo
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/utkarsh21123/inventory-system.git
 cd inventory-system
 ```
 
@@ -39,7 +49,6 @@ cd inventory-system
 
 ```bash
 cp .env.example .env
-# Edit .env if needed (change passwords for production)
 ```
 
 ### 3. Start all services
@@ -58,8 +67,6 @@ docker compose up --build
 
 ```bash
 docker compose down
-# To also remove the database volume:
-docker compose down -v
 ```
 
 ---
@@ -100,116 +107,40 @@ docker compose down -v
 |--------|----------|-------------|
 | GET | `/dashboard` | Stats + low-stock list |
 
-Full interactive docs at `/docs` (Swagger UI) and `/redoc`.
-
----
-
-## Deployment
-
-### Backend — Render
-
-1. Create a new **Web Service** on [render.com](https://render.com)
-2. Connect your GitHub repo, set **Root Directory** to `backend`
-3. Set **Runtime** to Docker
-4. Add environment variables:
-   ```
-   DATABASE_URL=postgresql://user:pass@host:5432/dbname
-   ALLOWED_ORIGINS=https://your-frontend.vercel.app
-   ```
-5. Create a **PostgreSQL** database on Render and copy the internal connection string
-
-### Backend — Railway
-
-```bash
-railway login
-railway init
-railway add postgresql
-railway up --service backend
-# Set DATABASE_URL from the provisioned Postgres
-```
-
-### Frontend — Vercel
-
-1. Import the repo on [vercel.com](https://vercel.com)
-2. Set **Root Directory** to `frontend`
-3. Add environment variable:
-   ```
-   REACT_APP_API_URL=https://your-backend.onrender.com
-   ```
-4. Deploy — Vercel auto-detects Create React App
-
-### Frontend — Netlify
-
-```bash
-cd frontend
-npm run build
-# Drag & drop the `build/` folder to Netlify, or use the CLI:
-netlify deploy --prod --dir=build
-```
-Set env var `REACT_APP_API_URL` in Netlify site settings → Build & deploy → Environment.
-
 ---
 
 ## Docker Hub
 
-To push the backend image:
-
 ```bash
-docker build -t yourdockerhubuser/invntry-backend:latest ./backend
-docker push yourdockerhubuser/invntry-backend:latest
-```
-
-Update `docker-compose.yml` to use the published image instead of building locally:
-```yaml
-backend:
-  image: yourdockerhubuser/invntry-backend:latest
+docker pull utkarshr2112/inventory-backend:latest
 ```
 
 ---
 
 ## Project Structure
-
-```
 inventory-system/
 ├── backend/
 │   ├── app/
-│   │   ├── core/
-│   │   │   └── database.py       # SQLAlchemy engine & session
-│   │   ├── models/
-│   │   │   └── models.py         # ORM models (Product, Customer, Order, OrderItem)
-│   │   ├── schemas/
-│   │   │   └── schemas.py        # Pydantic request/response schemas
-│   │   ├── routes/
-│   │   │   ├── products.py
-│   │   │   ├── customers.py
-│   │   │   ├── orders.py
-│   │   │   └── dashboard.py
-│   │   └── main.py               # FastAPI app entry point
+│   │   ├── core/database.py
+│   │   ├── models/models.py
+│   │   ├── schemas/schemas.py
+│   │   ├── routes/products.py
+│   │   ├── routes/customers.py
+│   │   ├── routes/orders.py
+│   │   ├── routes/dashboard.py
+│   │   └── main.py
 │   ├── requirements.txt
-│   ├── Dockerfile
-│   └── .dockerignore
+│   └── Dockerfile
 ├── frontend/
-│   ├── public/
-│   │   └── index.html
 │   ├── src/
-│   │   ├── components/layout/
-│   │   │   └── Sidebar.js
-│   │   ├── pages/
-│   │   │   ├── Dashboard.js
-│   │   │   ├── Products.js
-│   │   │   ├── Customers.js
-│   │   │   └── Orders.js
-│   │   ├── services/
-│   │   │   └── api.js            # Axios API calls
-│   │   ├── App.js
-│   │   ├── index.js
-│   │   └── index.css             # Full design system
-│   ├── nginx.conf
-│   ├── package.json
-│   ├── Dockerfile
-│   └── .dockerignore
+│   │   ├── components/layout/Sidebar.js
+│   │   ├── pages/Dashboard.js
+│   │   ├── pages/Products.js
+│   │   ├── pages/Customers.js
+│   │   ├── pages/Orders.js
+│   │   ├── services/api.js
+│   │   └── App.js
+│   └── Dockerfile
 ├── docker-compose.yml
 ├── .env.example
-├── .gitignore
 └── README.md
-```
